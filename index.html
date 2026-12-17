@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="el">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cafe Finder</title>
+  </head>
+  <body>
+    <header class="header">
+      <h1>☕ Cafe Finder</h1>
+      <p class="subtitle">Βρες το επόμενο αγαπημένο σου καφέ</p>
+    </header>
+
+    <main>
+      <section class="toolbar" aria-label="Αναζήτηση και φίλτρα">
+        <input
+          id="search"
+          type="search"
+          placeholder="Αναζήτηση ονόματος ή περιοχής…"
+          aria-label="Αναζήτηση"
+        />
+        <select id="price" aria-label="Τιμή">
+          <option value="all">Όλες οι τιμές</option>
+          <option value="$">$</option>
+          <option value="$$">$$</option>
+          <option value="$$$">$$$</option>
+          <option value="$$$$">$$$$</option>
+        </select>
+        <label class="checkbox">
+          <input id="wifi" type="checkbox" />
+          Μόνο με Wi-Fi
+        </label>
+        <label class="checkbox">
+          <input id="favorites-only" type="checkbox" />
+          Μόνο αγαπημένα ♥
+        </label>
+        <select id="sort" aria-label="Ταξινόμηση">
+          <option value="rating">Καλύτερη βαθμολογία</option>
+          <option value="name">Αλφαβητικά</option>
+          <option value="price">Φθηνότερα πρώτα</option>
+          <option value="distance" disabled>Πιο κοντά (χρειάζεται τοποθεσία)</option>
+        </select>
+        <button id="locate" type="button" class="locate-btn">📍 Κοντά μου</button>
+        <button id="real-cafes" type="button" class="locate-btn locate-btn--secondary">
+          🌍 Πραγματικά καφέ
+        </button>
+      </section>
+
+      <div class="status-row">
+        <p id="result-count" class="result-count"></p>
+        <p id="location-status" class="location-status" aria-live="polite"></p>
+      </div>
+      <div id="cafe-list" class="cafe-list"></div>
+    </main>
+
+    <footer class="footer">
+      Πραγματικά δεδομένα καφέ:
+      <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">
+        © OpenStreetMap contributors
+      </a>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
